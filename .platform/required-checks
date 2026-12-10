@@ -1,0 +1,4 @@
+# Coding factory merge gate (shared-platform coordinator/merge G2).
+# One required status check per line; mirrors main required_status_checks (branch protection).
+TypeScript — lint + typecheck + tests
+Python — lint + typecheck + tests

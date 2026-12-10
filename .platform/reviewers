@@ -1,0 +1,13 @@
+# Reviewer allowlist for coordinator/merge G3, read from main. One GitHub login per
+# line; # comments and blank lines ignored. Missing or empty fails G3 closed (see
+# coordinator/merge -h and README.md). A login ending in "[bot]" counts only when it
+# is listed here exactly, and never on a PR that same bot authored.
+#
+# Stemae90 stays OFF this list (founder ruling 2026-10-09): every lane pushes as it, so
+# listing it would let a lane approve its own PR. Lane PRs keep merging by hand.
+#
+# The factory-reviewer GitHub App (ruling 85, founder directive 2026-10-13 "the factory
+# installs and merges itself"): it approves factory PRs, which the factory-author App
+# opens, so the approver is never the author. Its key is reachable only by the factory
+# OS user through factory-token-broker.
+hebbian-factory-reviewer[bot]
