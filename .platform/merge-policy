@@ -7,11 +7,13 @@
 #   lane <lane|default> merge auto|lane    auto = the reviewer App + CI merge (non-deploying paths only)
 #   deploys-from <entry>...                release paths: never auto; the owning lane or the founder merges
 #
-# A merge to main here can be a PUBLIC release: auto-tag.yml tags v<version> after green CI when the
-# package version changed, and release.yml publishes to npm and PyPI with no environment approval.
-# So the version files and every workflow are release paths, and no lane merges on the App alone
-# (no ruling for auto merge on this repo).
+# Any merge to main here can be a PUBLIC release: auto-tag.yml tags v<version> after green CI on ANY
+# push to main whose version has no tag yet (so even a README merge can publish a pending version
+# bump), and release.yml publishes to npm and PyPI with no environment approval. The version lives in
+# four files that .github/scripts/publish_divergence_guard.py checks (ts/package.json,
+# ts/package-lock.json, py/pyproject.toml, py/uv.lock). So those four files and every workflow are
+# release paths, and no lane merges on the App alone (no ruling for auto merge on this repo).
 lane default allow bin/ contract/ docs/ py/ scripts/ tests/ ts/ brand/
 lane default allow README.md CONTRIBUTING.md SECURITY.md
 lane default merge lane
-deploys-from py/pyproject.toml ts/package.json .github/
+deploys-from py/pyproject.toml py/uv.lock ts/package.json ts/package-lock.json .github/
