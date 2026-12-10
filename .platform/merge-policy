@@ -1,0 +1,17 @@
+# Per-lane merge policy for hebbianvault/hebbian-mcp (factory/lane-policy; DECISIONS 153 Q1/Q2).
+# Read from main by factory/run (plan gate before the worker, work gate before the push) and by
+# coordinator/merge G5 when the approval it merges on is a reviewer App.
+# FACTORY_PROTECT covers .platform/: no factory worker can edit the rules it is judged by.
+#
+#   lane <lane|default> allow <entry>...   paths a factory PR of that lane may change (rows add up)
+#   lane <lane|default> merge auto|lane    auto = the reviewer App + CI merge (non-deploying paths only)
+#   deploys-from <entry>...                release paths: never auto; the owning lane or the founder merges
+#
+# A merge to main here can be a PUBLIC release: auto-tag.yml tags v<version> after green CI when the
+# package version changed, and release.yml publishes to npm and PyPI with no environment approval.
+# So the version files and every workflow are release paths, and no lane merges on the App alone
+# (no ruling for auto merge on this repo).
+lane default allow bin/ contract/ docs/ py/ scripts/ tests/ ts/ brand/
+lane default allow README.md CONTRIBUTING.md SECURITY.md
+lane default merge lane
+deploys-from py/pyproject.toml ts/package.json .github/
