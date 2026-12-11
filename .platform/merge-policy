@@ -13,12 +13,17 @@
 # four files that .github/scripts/publish_divergence_guard.py checks (ts/package.json,
 # ts/package-lock.json, py/pyproject.toml, py/uv.lock). So those four files and every workflow are
 # release paths, and no lane merges on the App alone (no ruling for auto merge on this repo).
-# scripts/ and contract/ are left out on purpose: every file there is a CI guard input (thin-client
-# host allowlist and baselines, contract drift), so a factory worker could otherwise widen a guard and
-# the code it guards in one PR. Only a lane edits them.
+# scripts/ and contract/ are left out of the default row on purpose: the files there today are CI
+# guard inputs (thin-client checker, endpoint allowlist and baseline, contract drift), so a default
+# factory worker could otherwise widen a guard and the code it guards in one PR. New non-guard scripts
+# are allowed one by one below. A ticket that must change a guard input (a new endpoint edits
+# contract/client-paths.json and scripts/thin_client_endpoints.txt) is filed on lane guards, so the
+# guard change is declared and reviewed as such; every lane here merges by hand.
 lane default allow bin/ docs/ py/ tests/ ts/ brand/
+lane default allow scripts/tap-token-expiry.sh
+lane guards allow bin/ docs/ py/ tests/ ts/ brand/ scripts/ contract/
 lane default allow README.md CONTRIBUTING.md SECURITY.md
-# If any lane ever gets merge auto, widen deploys-from in the same PR (ts/ py/ build inputs, README.md:
-# any green push to main can publish), or use deploys-from *.
+# If any lane ever gets merge auto, set deploys-from * in the same PR: auto-tag runs on any green push
+# to main, so every allowed path is a publish trigger.
 lane default merge lane
 deploys-from py/pyproject.toml py/uv.lock ts/package.json ts/package-lock.json .github/
